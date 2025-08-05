@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="py-20">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <h2 class="section-title">My <span class="text-gradient">Resumes</span></h2>
+        
+        <div class="grid grid-cols-1 gap-6">
+            {% for resume in resumes %}
+            <div class="group relative bg-slate-800/50 rounded-xl border border-slate-700 hover:border-teal-400 transition-all duration-300 overflow-hidden">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold group-hover:text-teal-400 transition-colors duration-300">
+                            <a href="{% url 'web:resume_detail' resume.id %}" class="before:absolute before:inset-0">{{ resume.title }}</a>
+                        </h3>
+                        <span class="px-3 py-1 bg-slate-700/50 text-xs rounded-full text-teal-400">
+                            {{ resume.from_site }}
+                        </span>
+                    </div>
+                    
+                    <p class="text-slate-400 mb-4">{{ resume.created_at|date:"F j, Y" }}</p>
+                    
+                    <div class="flex items-center text-slate-500 text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                        </svg>
+                        <span class="truncate">{{ resume.url }}</span>
+                    </div>
+                </div>
+                
+                <div class="absolute bottom-4 right-4">
+                    <a href="{% url 'web:resume_detail' resume.id %}" class="flex items-center text-sm text-teal-400 hover:text-teal-300 group transition-colors duration-300">
+                        View Details
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center py-12">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-slate-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <h3 class="text-xl font-bold text-slate-300 mb-2">No Resumes Found</h3>
+                <p class="text-slate-500">You haven't uploaded any resumes yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
