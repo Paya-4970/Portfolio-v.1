@@ -25,3 +25,19 @@ class Profile(models.Model):
     def __str__(self):
         return f'{self.name} - {self.age}'
     
+
+class Project(models.Model):
+    title = models.CharField(max_length=255)
+    description = models.TextField()
+    image = models.ImageField(null= True, blank=True)
+    url_site = models.URLField(null= True, blank=True)
+    url_github = models.URLField(null= True, blank=True)
+    tech_stack = models.TextField()
+    features = models.TextField(null= True, blank=True)
+    demo = models.FileField(null= True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    def __str__(self):
+        return f'{self.title} - {self.url_site}'
+    
+    
