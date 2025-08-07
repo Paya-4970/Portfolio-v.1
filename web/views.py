@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .models import Resume, Project
+from .models import Resume, Project, Certifications
 
 def first_page(request):
     return render(request, 'web/first-page.html')
@@ -19,4 +19,13 @@ def projects(request, project_id=None):
     else:
         projects = Project.objects.all()
         return render(request, 'web/projects.html', {'projects': projects})
+    
+    
+def my_certifications(request, cer_id=None):
+    if cer_id:
+        certification = Certifications.objects.get(id = cer_id)
+        return render(request, 'web/certification-details.html',{'certification':certification})
+    else:
+        certifications = Certifications.objects.all()
+        return render(request, 'web/certification.html',{'certifications':certifications})
 

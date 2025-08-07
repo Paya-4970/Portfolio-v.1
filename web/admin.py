@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Profile, Resume, Project
+from .models import Profile, Resume, Project, Certifications
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
@@ -14,3 +14,9 @@ class ResumeAdmin(admin.ModelAdmin):
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ['title','url_site']
+
+
+@admin.register(Certifications)
+class CertificationsAdmin(admin.ModelAdmin):
+    list_display = ['title','get_from','score']
+

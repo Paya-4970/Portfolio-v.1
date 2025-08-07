@@ -41,3 +41,15 @@ class Project(models.Model):
         return f'{self.title} - {self.url_site}'
     
     
+class Certifications(models.Model):
+    title = models.CharField(max_length=255)
+    get_from = models.CharField(max_length=255)
+    tech = models.CharField(max_length=300)
+    img = models.ImageField(null=True,blank=True)
+    score = models.PositiveIntegerField()
+    
+    def __str__(self):
+        return f'{self.title} - {self.get_from}'
+
+    
+    
