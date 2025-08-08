@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="py-12">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <!-- Back button -->
+        <a href="{% url 'web:experience_list' %}" class="inline-flex items-center text-teal-400 hover:text-teal-300 group mb-8">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 group-hover:-translate-x-1 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+            </svg>
+            Back to Experiences
+        </a>
+
+        <!-- Experience Header -->
+        <div class="bg-slate-800/30 rounded-xl border border-slate-700 p-8 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2 text-gradient">{{ experience.job_title }}</h1>
+                    <p class="text-xl text-teal-400">{{ experience.company }}</p>
+                </div>
+                
+                <!-- Employment Status Badge -->
+                <div class="px-4 py-2 bg-slate-800 rounded-lg border {% if experience.still_work %}border-teal-400/50 text-teal-400{% else %}border-slate-600 text-slate-400{% endif %}">
+                    {% if experience.still_work %}
+                        Currently Working
+                    {% else %}
+                        {{ experience.start_year }} - {{ experience.end_year }}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience Timeline -->
+        <div class="relative mb-12">
+            <!-- Timeline line -->
+            <div class="absolute left-4 md:left-1/2 h-full w-0.5 bg-slate-700 transform -translate-x-1/2"></div>
+            
+            <!-- Timeline items -->
+            <div class="space-y-8">
+                <!-- Position -->
+                <div class="relative flex items-center">
+                    <div class="absolute left-4 md:left-1/2 h-3 w-3 rounded-full bg-teal-400 transform -translate-x-1/2 z-10"></div>
+                    <div class="ml-8 md:ml-0 md:w-1/2 {% cycle 'md:mr-auto md:pr-8 md:text-right' 'md:ml-auto md:pl-8' %}">
+                        <h3 class="text-xl font-bold text-teal-400 mb-1">Position</h3>
+                        <p class="text-slate-300">{{ experience.job_title }}</p>
+                    </div>
+                </div>
+                
+                <!-- Company -->
+                <div class="relative flex items-center">
+                    <div class="absolute left-4 md:left-1/2 h-3 w-3 rounded-full bg-teal-400 transform -translate-x-1/2 z-10"></div>
+                    <div class="ml-8 md:ml-0 md:w-1/2 {% cycle 'md:mr-auto md:pr-8 md:text-right' 'md:ml-auto md:pl-8' %}">
+                        <h3 class="text-xl font-bold text-teal-400 mb-1">Company</h3>
+                        <p class="text-slate-300">{{ experience.company }}</p>
+                    </div>
+                </div>
+                
+                <!-- Duration -->
+                <div class="relative flex items-center">
+                    <div class="absolute left-4 md:left-1/2 h-3 w-3 rounded-full bg-teal-400 transform -translate-x-1/2 z-10"></div>
+                    <div class="ml-8 md:ml-0 md:w-1/2 {% cycle 'md:mr-auto md:pr-8 md:text-right' 'md:ml-auto md:pl-8' %}">
+                        <h3 class="text-xl font-bold text-teal-400 mb-1">Duration</h3>
+                        <p class="text-slate-300">
+                            {{ experience.start_year }} - 
+                            {% if experience.still_work %}
+                                Present
+                            {% else %}
+                                {{ experience.end_year }}
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience Details -->
+        <div class="bg-slate-800/30 rounded-xl border border-slate-700 p-8 mb-8">
+            <h2 class="text-2xl font-bold mb-6 text-teal-400">Role Description</h2>
+            <div class="prose prose-invert max-w-none">
+                {{ experience.info|linebreaks }}
+            </div>
+        </div>
+
+        <!-- Skills Gained -->
+        {% if experience.info %}
+        <div class="bg-slate-800/30 rounded-xl border border-slate-700 p-8 mb-8">
+            <h2 class="text-2xl font-bold mb-6 text-teal-400">Info</h2>
+            <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-2 bg-slate-800 rounded-lg border border-slate-700 text-teal-400">
+                    {{ experience.info }}
+                </span>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Call to Action -->
+        <div class="flex justify-center">
+            <a href="{% url 'web:experience_list' %}" class="px-6 py-3 border border-slate-600 text-slate-300 font-medium rounded-lg hover:bg-slate-800/50 transition-colors duration-300">
+                View All Experiences
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

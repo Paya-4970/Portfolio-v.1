@@ -1,8 +1,11 @@
 from django.shortcuts import render
-from .models import Resume, Project, Certifications
+from .models import Resume, Project, Certifications, Experience, Education
 
 def first_page(request):
     return render(request, 'web/first-page.html')
+
+def about_me(request):
+    return render(request, 'web/about-me.html')
 
 def resume(request, resume_id=None):
     if resume_id:
@@ -28,4 +31,21 @@ def my_certifications(request, cer_id=None):
     else:
         certifications = Certifications.objects.all()
         return render(request, 'web/certification.html',{'certifications':certifications})
+    
+def my_education(request, ed_id=None):
+    if ed_id:
+        education = Education.objects.get(id=ed_id)
+        return render(request, 'web/education-details.html',{'education':education})
+    else:
+        educations = Education.objects.all()
+        return render(request, 'web/education.html',{'educations':educations})
+ 
+def my_experience(request, ex_id=None):
+    if ex_id:
+        experience = Experience.objects.get(id=ex_id)
+        return render(request, 'web/experience-details.html',{'experience':experience})
+    else:
+        experiences = Experience.objects.all()
+        return render(request, 'web/experience.html',{'experiences':experiences})
+               
 
