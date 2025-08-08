@@ -50,6 +50,28 @@ class Certifications(models.Model):
     
     def __str__(self):
         return f'{self.title} - {self.get_from}'
+    
+    
+class Experience(models.Model):
+    job_title = models.CharField(max_length=255)
+    company = models.CharField(max_length=255)
+    info = models.TextField()
+    start_year =  models.DateField()
+    end_year = models.DateField()
+    still_work = models.BooleanField(default=False)
+    
+    def __str__(self):
+        return f'{self.job_title} - {self.company}'
 
+class Education(models.Model):
+    title = models.CharField(max_length=255)
+    degree = models.CharField(max_length=255)
+    learn_from = models.CharField(max_length=300)
+    start_year =  models.DateField()
+    end_year = models.DateField()
+    still_learn = models.BooleanField(default=False)
+    
+    def __str__(self):
+        return f'{self.title} - {self.learn_from}'
     
     
