@@ -23,6 +23,8 @@ urlpatterns = [
     # EDUCATION
     path('my/education/all/list',views.my_education, name='educations_list'),
     path('my/education/list/detail/<int:ed_id>',views.my_education, name='educations_detail'),
+    # CONTACTFORM
+    path('contact/form/sending', views.contact, name='contact_form')
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

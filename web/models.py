@@ -75,3 +75,30 @@ class Education(models.Model):
         return f'{self.title} - {self.learn_from}'
     
     
+class Category(models.Model):
+    mode = models.CharField(max_length=255)
+    
+    def __str__(self):
+        return self.mode
+    
+class Skills(models.Model):
+    title = models.CharField(max_length=255)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE)
+    professionality = models.CharField(max_length=255)
+    
+    def __str__(self):
+        return f'{self.title} - {self.category}'
+    
+class ContactForm(models.Model):
+    name = models.CharField(max_length=255)
+    phone = models.CharField(max_length=255)
+    email = models.EmailField()
+    subject = models.CharField(max_length=255)
+    message = models.TextField()
+    send_at = models.DateTimeField(auto_now_add=True)
+    read_at = models.DateField(null=True, blank=True)
+    
+    def __str__(self):
+        return f'{self.name} - {self.phone}'
+    
+    

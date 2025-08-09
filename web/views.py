@@ -1,5 +1,6 @@
-from django.shortcuts import render
-from .models import Resume, Project, Certifications, Experience, Education
+from django.shortcuts import render, redirect
+from .models import Resume, Project, Certifications, Experience, Education, Skills, ContactForm
+from .forms import ContactFormGet
 
 def first_page(request):
     return render(request, 'web/first-page.html')
@@ -47,5 +48,24 @@ def my_experience(request, ex_id=None):
     else:
         experiences = Experience.objects.all()
         return render(request, 'web/experience.html',{'experiences':experiences})
+    
+def my_skills(request, sk_id):
+    if sk_id:
+        skill = Skills.objects.get(id=sk_id)
+        return render(request, 'web/skill-details.html',{'skill':skill})
+    else:
+        skills = Skills.objects.all()
+        return render(request, 'web/skill.html',{'skills':skills})
+    
+def contact(request):
+    if request.method == 'POST':
+        form = ContactFormGet(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('/')
+    else:
+        form = ContactFormGet()
+    
+    return render(request, 'contact/contact-form.html',{'form':form})
                
 
