@@ -1,6 +1,7 @@
-from django.shortcuts import render, redirect
-from .models import Resume, Project, Certifications, Experience, Education, Skills, ContactForm
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Resume, Project, Certifications, Experience, Education, Skills
 from .forms import ContactFormGet
+from django.http import FileResponse
 
 def first_page(request):
     return render(request, 'web/first-page.html')
@@ -67,5 +68,9 @@ def contact(request):
         form = ContactFormGet()
     
     return render(request, 'contact/contact-form.html',{'form':form})
-               
 
+
+def download_resume(request, resume_id):
+    resume = get_object_or_404(Resume, id=resume_id)
+    response = FileResponse(resume.file, as_attachment=True, filename=resume.file.name.split('/')[-1])
+    return response

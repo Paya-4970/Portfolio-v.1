@@ -122,8 +122,11 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 STATICFILES_DIR = {
-    BASE_DIR/'staticfiles',
+    # BASE_DIR/'staticfiles',
+    os.path.join(BASE_DIR, "staticfiles")
 }
+
+STATIC_ROOTS = os.path.join(BASE_DIR,'static')
 
 
 MEDIA_URL = '/media/'

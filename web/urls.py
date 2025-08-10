@@ -11,6 +11,7 @@ urlpatterns = [
     # RESUME
     path('resume/',views.resume, name='resume'),
     path('resume/<int:resume_id>/',views.resume, name='resume_detail'),
+    path('download/resume/<int:resume_id>',views.download_resume, name='download_resume'),
     # PROJECTS
     path('my/projects/',views.projects, name='projects'),
     path('my/projects/<int:project_id>/',views.projects, name='project_detail'),
@@ -24,7 +25,7 @@ urlpatterns = [
     path('my/education/all/list',views.my_education, name='educations_list'),
     path('my/education/list/detail/<int:ed_id>',views.my_education, name='educations_detail'),
     # CONTACTFORM
-    path('contact/form/sending', views.contact, name='contact_form')
+    path('contact/form/sending', views.contact, name='contact_form'),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

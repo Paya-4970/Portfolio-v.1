@@ -4,6 +4,7 @@ class Resume(models.Model):
     url = models.URLField()
     title = models.CharField(max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
+    file = models.FileField(upload_to='resume/',verbose_name='resume file', null=True, blank=True)
     from_site = models.CharField(max_length=500)
     
     def __str__(self):
