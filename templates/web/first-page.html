@@ -93,8 +93,8 @@
                     </div>
                 </div>
 
-                <a href="#" class="inline-flex items-center text-teal-400 hover:text-teal-300 group">
-                    Download Resume
+                <a href="{% url 'web:resume' %}" class="inline-flex items-center text-teal-400 hover:text-teal-300 group">
+                    See All Resume
                     <svg xmlns="http://www.w3.org/2000/svg"
                         class="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform duration-300"
                         viewBox="0 0 20 20" fill="currentColor">
@@ -108,12 +108,8 @@
     </div>
 </section>
 
-{% show_projects as projects %}
 <!-- Projects Section -->
-
-
-
-
+{% show_projects as projects %}
 <section id="projects" class="py-20">
     <div class="container mx-auto px-6">
         <h2 class="section-title">My <span class="text-gradient">Projects</span></h2>
@@ -138,10 +134,10 @@
                         <a href="{% url 'web:project_detail' project.id %}">{{project.title}}</a>
                     </h3>
                     <p class="text-slate-400 mb-4">{{project.description}}</p>
-                    <div class="flex flex-wrap gap-2"> 
+                    <div class="flex flex-wrap gap-2">
                         {% for lang in project.tech_stack|split_lines %}
                         <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">{{lang}}</span>
-                    {% endfor %}
+                        {% endfor %}
                     </div>
                 </div>
             </div>
@@ -151,18 +147,20 @@
         <div class="text-center mt-12">
             <a href="{% url 'web:projects' %}" class="btn-primary">
                 View All Projects
-            </a
+            </a </div>
         </div>
-    </div>
 </section>
 
 <!-- Certification section -->
+{% show_certifications as certifications %}
 <section id="Certifications" class="py-20 bg-slate-800/30">
     <div class="container mx-auto px-6">
         <h2 class="section-title">My <span class="text-gradient">Certifications</span></h2>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- certification 1 -->
+
+            {% for certification in certifications %}
             <div class="project-card group">
                 <div class="h-64 bg-slate-800 overflow-hidden">
                     <!-- certification image placeholder -->
@@ -177,65 +175,21 @@
                 </div>
                 <div class="absolute bottom-0 left-0 p-6 z-20 w-full">
                     <h3 class="text-xl font-bold mb-2 group-hover:text-teal-400 transition-colors duration-300">
-                        E-commerce Platform</h3>
-                    <p class="text-slate-400 mb-4">A modern online store with React and Node.js</p>
+                        <a href="{% url 'web:certification_detail' certification.id %}">{{certification.title}}</a>
+                    </h3>
+                    <p class="text-slate-400 mb-4">certification {{certification.title}} with {{certification.tech}}</p>
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">React</span>
-                        <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">Node.js</span>
-                        <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">MongoDB</span>
+                        
+                        {% for lang in certification.tech|split_lines %}                            
+                        <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">{{lang}}</span>
+                        {% endfor %}
+                            
                     </div>
                 </div>
             </div>
+            {% endfor %}
 
-            <!-- certification 2 -->
-            <div class="project-card group">
-                <div class="h-64 bg-slate-800 overflow-hidden">
-                    <!-- certification image placeholder -->
-                    <div
-                        class="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-slate-500" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="absolute bottom-0 left-0 p-6 z-20 w-full">
-                    <h3 class="text-xl font-bold mb-2 group-hover:text-teal-400 transition-colors duration-300">
-                        Portfolio Template</h3>
-                    <p class="text-slate-400 mb-4">Minimal portfolio template with animations</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">HTML/CSS</span>
-                        <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">JavaScript</span>
-                        <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">GSAP</span>
-                    </div>
-                </div>
-            </div>
 
-            <!-- certification 3 -->
-            <div class="project-card group">
-                <div class="h-64 bg-slate-800 overflow-hidden">
-                    <!-- certification image placeholder -->
-                    <div
-                        class="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-slate-500" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="absolute bottom-0 left-0 p-6 z-20 w-full">
-                    <h3 class="text-xl font-bold mb-2 group-hover:text-teal-400 transition-colors duration-300">Task
-                        Management App</h3>
-                    <p class="text-slate-400 mb-4">Productivity app with drag & drop interface</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">Vue.js</span>
-                        <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">Firebase</span>
-                        <span class="px-3 py-1 bg-slate-800/80 text-xs rounded-full text-teal-400">Tailwind</span>
-                    </div>
-                </div>
-            </div>
         </div>
 
         <div class="text-center mt-12">
@@ -250,41 +204,113 @@
 <section id="contact" class="py-20">
     <div class="container mx-auto px-6 max-w-4xl">
         <h2 class="section-title">Get In <span class="text-gradient">Touch</span></h2>
-
+        
         <div class="bg-slate-800/50 rounded-xl border border-slate-700 p-8 md:p-12">
-            <form>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <form action="" method="POST" class="space-y-6">
+                {% csrf_token %}
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Name Field -->
                     <div>
-                        <label for="name" class="block text-slate-400 mb-2">Name</label>
-                        <input type="text" id="name"
+                        <label for="{{ form.name.id_for_label }}" class="block text-slate-400 mb-2">
+                            {{ form.name.label }}
+                        </label>
+                        <input 
+                            type="text" 
+                            id="{{ form.name.id_for_label }}" 
+                            name="{{ form.name.name }}"
                             class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-slate-200 transition-all duration-300"
-                            placeholder="Your name">
+                            placeholder="Your name"
+                            {% if form.name.value %}value="{{ form.name.value }}"{% endif %}
+                        >
+                        {% if form.name.errors %}
+                            <p class="mt-1 text-sm text-red-400">{{ form.name.errors.0 }}</p>
+                        {% endif %}
                     </div>
+
+                    <!-- Phone Field -->
                     <div>
-                        <label for="email" class="block text-slate-400 mb-2">Email</label>
-                        <input type="email" id="email"
+                        <label for="{{ form.phone.id_for_label }}" class="block text-slate-400 mb-2">
+                            {{ form.phone.label }}
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="{{ form.phone.id_for_label }}" 
+                            name="{{ form.phone.name }}"
                             class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-slate-200 transition-all duration-300"
-                            placeholder="your.email@example.com">
+                            placeholder="Your phone number"
+                            {% if form.phone.value %}value="{{ form.phone.value }}"{% endif %}
+                        >
+                        {% if form.phone.errors %}
+                            <p class="mt-1 text-sm text-red-400">{{ form.phone.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Email Field -->
+                    <div>
+                        <label for="{{ form.email.id_for_label }}" class="block text-slate-400 mb-2">
+                            {{ form.email.label }}
+                        </label>
+                        <input 
+                            type="email" 
+                            id="{{ form.email.id_for_label }}" 
+                            name="{{ form.email.name }}"
+                            class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-slate-200 transition-all duration-300"
+                            placeholder="your.email@example.com"
+                            {% if form.email.value %}value="{{ form.email.value }}"{% endif %}
+                        >
+                        {% if form.email.errors %}
+                            <p class="mt-1 text-sm text-red-400">{{ form.email.errors.0 }}</p>
+                        {% endif %}
                     </div>
                 </div>
-
-                <div class="mb-6">
-                    <label for="subject" class="block text-slate-400 mb-2">Subject</label>
-                    <input type="text" id="subject"
+                
+                <!-- Subject Field -->
+                <div>
+                    <label for="{{ form.subject.id_for_label }}" class="block text-slate-400 mb-2">
+                        {{ form.subject.label }}
+                    </label>
+                    <input 
+                        type="text" 
+                        id="{{ form.subject.id_for_label }}" 
+                        name="{{ form.subject.name }}"
                         class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-slate-200 transition-all duration-300"
-                        placeholder="Subject">
+                        placeholder="Subject"
+                        {% if form.subject.value %}value="{{ form.subject.value }}"{% endif %}
+                    >
+                    {% if form.subject.errors %}
+                        <p class="mt-1 text-sm text-red-400">{{ form.subject.errors.0 }}</p>
+                    {% endif %}
                 </div>
-
-                <div class="mb-8">
-                    <label for="message" class="block text-slate-400 mb-2">Message</label>
-                    <textarea id="message" rows="5"
+                
+                <!-- Message Field -->
+                <div>
+                    <label for="{{ form.message.id_for_label }}" class="block text-slate-400 mb-2">
+                        {{ form.message.label }}
+                    </label>
+                    <textarea 
+                        id="{{ form.message.id_for_label }}" 
+                        name="{{ form.message.name }}"
+                        rows="5"
                         class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-slate-200 transition-all duration-300"
-                        placeholder="Your message..."></textarea>
+                        placeholder="Your message..."
+                    >{% if form.message.value %}{{ form.message.value }}{% endif %}</textarea>
+                    {% if form.message.errors %}
+                        <p class="mt-1 text-sm text-red-400">{{ form.message.errors.0 }}</p>
+                    {% endif %}
                 </div>
-
-                <button type="submit" class="btn-primary w-full md:w-auto">
-                    Send Message
-                </button>
+                
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit" class="btn-primary w-full md:w-auto">
+                        <span class="flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            Send Message
+                        </span>
+                    </button>
+                </div>
             </form>
         </div>
     </div>

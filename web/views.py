@@ -3,8 +3,16 @@ from .models import Resume, Project, Certifications, Experience, Education, Skil
 from .forms import ContactFormGet
 from django.http import FileResponse
 
-def first_page(request):
-    return render(request, 'web/first-page.html')
+def first_page(request):    
+    if request.method == 'POST':
+        form = ContactFormGet(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('/')
+    else:
+        form = ContactFormGet()
+    
+    return render(request, 'web/first-page.html' , {'form':form})
 
 def about_me(request):
     return render(request, 'web/about-me.html')
