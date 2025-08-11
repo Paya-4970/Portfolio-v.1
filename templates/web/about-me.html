@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load tags %}
 
 {% block content %}
 <section class="py-20">
@@ -51,6 +52,7 @@
         </div>
 
         <!-- Experience Preview -->
+         {% show_experience as experiences %}
         <div class="mb-20">
             <div class="flex items-center justify-between mb-8">
                 <h3 class="text-2xl font-bold text-teal-400">Professional Experience</h3>
@@ -72,12 +74,12 @@
                     <div class="flex items-start justify-between mb-4">
                         <div>
                             <h4 class="text-xl font-bold group-hover:text-teal-400 transition-colors duration-300">
-                                {{ experience.position }}
+                                {{ experience.job_title }}
                             </h4>
                             <p class="text-teal-400">{{ experience.company }}</p>
                         </div>
                         <span class="px-3 py-1 bg-slate-800/50 text-xs rounded-full text-teal-400">
-                            {{ experience.employment_type }}
+                            {% if education.still_learn == False%}finish{% else %}still work{% endif %}
                         </span>
                     </div>
                     <div class="flex items-center text-slate-400 mb-4">
@@ -87,16 +89,16 @@
                                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                         <span>
-                            {{ experience.start_date|date:"M Y" }} -
+                            {{ experience.start_year|date:"M Y" }} -
                             {% if experience.current %}
                             Present
                             {% else %}
-                            {{ experience.end_date|date:"M Y" }}
+                            {{ experience.end_year|date:"M Y" }}
                             {% endif %}
                         </span>
                     </div>
-                    <p class="text-slate-300 line-clamp-3">{{ experience.description }}</p>
-                    <a href="{% url 'web:experience_detail' experience.id %}" class="absolute inset-0"
+                    <p class="text-slate-300 line-clamp-3">{{ experience.info }}</p>
+                    <a href="{% url 'web:experiences_detail' experience.id %}" class="absolute inset-0"
                         aria-label="View {{ experience.position }} details"></a>
                 </div>
                 {% empty %}
@@ -114,6 +116,7 @@
         </div>
 
         <!-- Education Preview -->
+         {% show_education as educations %}
         <div>
             <div class="flex items-center justify-between mb-8">
                 <h3 class="text-2xl font-bold text-teal-400">Education</h3>
@@ -160,8 +163,7 @@
                             {% endif %}
                         </span>
                     </div>
-                    <p class="text-slate-300 line-clamp-3">{{ education.description|default:"No description available"
-                        }}</p>
+                    <p class="text-slate-300 line-clamp-3">{% if education.still_learn == False%}finish{% else %}still learning{% endif %}</p>
                     <a href="{% url 'web:educations_detail' education.id %}" class="absolute inset-0"
                         aria-label="View {{ education.title }} details"></a>
                 </div>
@@ -203,13 +205,13 @@
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <span
-                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">React</span>
+                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Flutter</span>
                         <span
-                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Vue.js</span>
+                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">HTML</span>
                         <span
                             class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Tailwind</span>
                         <span
-                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">JavaScript</span>
+                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Css</span>
                     </div>
                 </div>
 
@@ -228,13 +230,19 @@
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <span
-                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Node.js</span>
+                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Golang</span>
+                        <span
+                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Gin</span>
+                        <span
+                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Golang</span>
                         <span
                             class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Python</span>
                         <span
                             class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Django</span>
                         <span
                             class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">PostgreSQL</span>
+                        <span
+                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">My</span>
                     </div>
                 </div>
 
@@ -258,10 +266,8 @@
                             class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Adobe
                             XD</span>
                         <span
-                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">User
-                            Research</span>
-                        <span
-                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Prototyping</span>
+                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">PhotoShop
+                            </span>
                     </div>
                 </div>
 
@@ -287,6 +293,8 @@
                             class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">CI/CD</span>
                         <span
                             class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">AWS</span>
+                        <span
+                            class="px-3 py-1 bg-slate-800 text-xs rounded-full text-teal-400 border border-slate-700">Linux</span>
                     </div>
                 </div>
             </div>
